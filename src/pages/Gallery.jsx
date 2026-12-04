@@ -1,8 +1,0 @@
-import { useState } from "react";
-import { Images, Upload, ImagePlus } from "lucide-react";
-
-export default function Gallery() {
-  const [items, setItems] = useState([]);
-  const addFiles = e => { const selected = [...e.target.files].filter(f => f.type.startsWith("image/")); setItems(old => [...selected.map(file => ({ id: URL.createObjectURL(file), name: file.name })), ...old]); e.target.value = ""; };
-  return <div className="page"><div className="page-intro"><div><div className="eyebrow">MOMENTS WORTH KEEPING</div><h1>The little gallery</h1><p>A shared moodboard of moments, colors, places, and things that made you pause.</p></div><label className="button button-dark upload-button"><Upload size={17}/> Add photos<input type="file" accept="image/*" multiple onChange={addFiles}/></label></div><div className="gallery-grid"><div className="gallery-tile gallery-quote"><span>✳</span><p>“Collect moments,<br/>not perfect days.”</p><small>A BEYOND REMINDER</small></div><div className="gallery-tile gallery-color-block"><div className="color-orbit"/><span>little things<br/>that feel like home</span></div><div className="gallery-tile gallery-paper"><span className="paper-sun">☼</span><p>Take the scenic route.</p><small>NOTE TO SELF</small></div>{items.map(item => <div className="gallery-image" key={item.id}><img src={item.id} alt={item.name}/><span>{item.name}</span></div>)}<label className="gallery-add"><ImagePlus size={25}/><strong>Add a moment</strong><span>Choose a photo from your device</span><input type="file" accept="image/*" multiple onChange={addFiles}/></label></div><p className="gallery-footnote">Photos are shown in this session only; connect a backend to save them permanently.</p></div>;
-}
