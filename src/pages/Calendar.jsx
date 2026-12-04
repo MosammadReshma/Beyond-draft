@@ -1,0 +1,8 @@
+import { useState } from "react";
+import { CalendarDays, MapPin, Clock, Check } from "lucide-react";
+import { events } from "../data/content";
+
+export default function Calendar() {
+  const [rsvps, setRsvps] = useState([]);
+  return <div className="page"><div className="page-intro"><div><div className="eyebrow">MAKE A LITTLE ROOM FOR CONNECTION</div><h1>Community calendar</h1><p>Gatherings, workshops, and small ways to spend time together.</p></div><div className="intro-stamp"><CalendarDays size={28}/><small>COME AS<br/>YOU ARE</small></div></div><div className="calendar-banner"><div><span className="eyebrow">DECEMBER AT BEYOND</span><h2>Good things are on the way.</h2><p>Join in when it works for you. No pressure, just possibility.</p></div><span className="calendar-banner-art">☼</span></div><div className="event-list">{events.map(ev => <article className="calendar-event" key={ev.id}><div className="event-date large-date"><strong>{ev.day}</strong><small>{ev.month}</small></div><div className="calendar-event-main"><span className="event-type">{ev.type}</span><h3>{ev.title}</h3><div className="event-meta"><span><Clock size={14}/>{ev.time}</span><span><MapPin size={14}/>{ev.place}</span></div></div><button className={`join-button ${rsvps.includes(ev.id) ? "joined" : ""}`} onClick={() => setRsvps(old => old.includes(ev.id) ? old.filter(id => id !== ev.id) : [...old, ev.id])}>{rsvps.includes(ev.id) ? <><Check size={15}/> Going</> : "I'm interested"}</button></article>)}</div><p className="gallery-footnote">Demo calendar: events and RSVPs are stored only in this session.</p></div>;
+}
